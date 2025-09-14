@@ -1,0 +1,1344 @@
+/* Base Layout */
+.Layout {
+  background-color: #f8fafc;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.App {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Scroll Container */
+.ScrollContainer {
+  flex: 1;
+  height: 100%;
+  padding: 16px;
+  padding-top: calc(16px + env(safe-area-inset-top));
+  padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  padding-left: calc(16px + env(safe-area-inset-left));
+  padding-right: calc(16px + env(safe-area-inset-right));
+  overflow-y: auto;
+}
+
+/* Welcome Header */
+.WelcomeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 24px 20px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+}
+
+.WelcomeContent {
+  flex: 1;
+}
+
+.WelcomeText {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.UserName {
+  font-size: 28px;
+  color: white;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.WelcomeSubtext {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+  display: block;
+}
+
+.ProfileIcon {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.ProfileEmoji {
+  font-size: 24px;
+}
+
+/* Bottom Navbar Styles */
+.BottomNavbar {
+  background: white;
+  border-top: 1px solid #e2e8f0;
+  padding: 8px 0;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.BottomNavbarContent {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  max-width: 100%;
+  position: relative;
+}
+
+.NavItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 60px;
+}
+
+.NavItem.active {
+  color: #667eea;
+}
+
+.NavItem:hover {
+  transform: translateY(-1px);
+}
+
+.NavIcon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.NavLabel {
+  font-size: 10px;
+  font-weight: 500;
+  color: #64748b;
+  text-align: center;
+}
+
+.NavItem.active .NavLabel {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Center Add Button */
+.NavItemCenter {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px;
+  min-width: 60px;
+}
+
+.AddButton {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  max-width: 56px;
+  max-height: 56px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 6px 20px rgba(102, 126, 234, 0.4),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 3px solid white;
+  outline: none;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.AddButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 50%;
+}
+
+.AddButton:hover {
+  transform: scale(1.1);
+  box-shadow:
+    0 8px 25px rgba(102, 126, 234, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.AddButton:active {
+  transform: scale(0.95);
+}
+
+.AddButtonIcon {
+  color: white;
+  font-size: 26px;
+  font-weight: 200;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* Stats Section */
+.StatsContainer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.StatCard {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  border: 1px solid #f1f5f9;
+}
+
+.StatLabel {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 6px;
+  display: block;
+  font-weight: 500;
+}
+
+.StatValue {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Section Styles */
+.SectionTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.SectionSubtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* Categories Section */
+.CategoriesSection {
+  margin-bottom: 24px;
+}
+
+.CategoriesList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.CategoryCard {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.CategoryHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.CategoryIcon {
+  font-size: 24px;
+}
+
+.CategoryName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.CategoryAmountContainer {
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.CategoryAmount {
+  font-size: 16px;
+  font-weight: 700;
+  color: #059669;
+}
+
+/* Recent Expenses Section */
+.RecentExpensesSection {
+  margin-bottom: 24px;
+}
+
+.ExpensesList {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+.ExpenseItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.ExpenseItem:last-child {
+  border-bottom: none;
+}
+
+.ExpenseInfo {
+  flex: 1;
+}
+
+.ExpenseDescription {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 3px;
+  display: block;
+  line-height: 1.3;
+}
+
+.ExpenseCategory {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ExpenseAmount {
+  font-size: 14px;
+  font-weight: 600;
+  color: #dc2626;
+}
+
+/* Quick Add Section */
+.QuickAddSection {
+  margin-bottom: 24px;
+}
+
+.QuickAddGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.QuickAddButton {
+  background: white;
+  border: 2px solid #e2e8f0;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+
+.QuickAddButton:hover {
+  border-color: #667eea;
+  background-color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.QuickAddName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 3px;
+  display: block;
+}
+
+.QuickAddAmount {
+  font-size: 14px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.AddQuickAddButton {
+  background: none;
+  border: 2px dashed #cbd5e1;
+  padding: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.AddQuickAddButton:hover {
+  border-color: #667eea;
+  background-color: #f8fafc;
+}
+
+.AddQuickAddButtonText {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.AddQuickAddButton:hover .AddQuickAddButtonText {
+  color: #667eea;
+}
+
+/* Form Styles */
+.QuickAddForm {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  margin-top: 12px;
+}
+
+.FormTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.ManualAddSection {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+}
+
+.FormGroup {
+  margin-bottom: 16px;
+}
+
+.FormLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.FormInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.FormInput:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.FormSelect {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.FormSelect:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.SubmitButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.SubmitButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.SubmitButtonText {
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Dropdown Styles */
+.DropdownList {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.DropdownItem {
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.DropdownItem:last-child {
+  border-bottom: none;
+}
+
+.DropdownItem:hover {
+  background-color: #f8fafc;
+}
+
+.DropdownItem text {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+/* Page Headers */
+.PageHeader {
+  margin-bottom: 20px;
+}
+
+.PageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.PageSubtitle {
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* Cards Page Styles */
+.CardsList {
+  margin-bottom: 24px;
+}
+
+.CardItem {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  margin-bottom: 12px;
+}
+
+.CardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.CardInfo {
+  flex: 1;
+}
+
+.CardName {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.CardNumber {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.CardType {
+  background: #f1f5f9;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+
+.CardTypeText {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.CardDetails {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.CardDetail {
+  display: flex;
+  flex-direction: column;
+}
+
+.CardDetailLabel {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 2px;
+}
+
+.CardDetailValue {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.CardDetailValue.Available {
+  color: #059669;
+}
+
+.CardDetailValue.DueDate {
+  color: #dc2626;
+}
+
+.CardProgress {
+  margin-top: 8px;
+}
+
+.ProgressBar {
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+
+.ProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+.ProgressText {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* Wallet Page Styles */
+.TotalBalanceCard {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  margin-bottom: 24px;
+  color: white;
+}
+
+.TotalBalanceLabel {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.TotalBalanceAmount {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.WalletsList {
+  margin-bottom: 24px;
+}
+
+.WalletItem {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  margin-bottom: 12px;
+}
+
+.WalletHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.WalletInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.WalletIcon {
+  font-size: 24px;
+}
+
+.WalletDetails {
+  flex: 1;
+}
+
+.WalletName {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.WalletType {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.WalletBalance {
+  font-size: 18px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.WalletTransaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.TransactionText {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.TransactionDate {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.TransactionList {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+.TransactionItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.TransactionItem:last-child {
+  border-bottom: none;
+}
+
+.TransactionInfo {
+  flex: 1;
+}
+
+.TransactionDescription {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.TransactionWallet {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.TransactionAmount {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.TransactionAmount.positive {
+  color: #059669;
+}
+
+.TransactionAmount.negative {
+  color: #dc2626;
+}
+
+/* Bills Page Styles */
+.BillsSummary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.SummaryCard {
+  background: white;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+.SummaryLabel {
+  font-size: 11px;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.SummaryAmount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.SummaryAmount.Overdue {
+  color: #dc2626;
+}
+
+.BillsSection {
+  margin-bottom: 24px;
+}
+
+.BillsList {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+.BillItem {
+  padding: 16px;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.BillItem:last-child {
+  border-bottom: none;
+}
+
+.BillItem.Overdue {
+  border-left: 4px solid #dc2626;
+}
+
+.BillItem.Upcoming {
+  border-left: 4px solid #f59e0b;
+}
+
+.BillHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.BillInfo {
+  flex: 1;
+}
+
+.BillName {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 2px;
+}
+
+.BillProvider {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.BillAmount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.BillDetails {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.BillDueDate {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.BillFrequency {
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.BillStatus {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.BillCutoff {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.CutoffLabel {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.CutoffDate {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.SectionTitle.Overdue {
+  color: #dc2626;
+}
+
+/* Quick Actions */
+.QuickActions {
+  margin-bottom: 24px;
+}
+
+.ActionGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.ActionButton {
+  background: white;
+  padding: 16px 8px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ActionButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.ActionIcon {
+  font-size: 20px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.ActionText {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Monthly Summary */
+.MonthlySummary {
+  margin-bottom: 24px;
+}
+
+.SummaryCards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* Transactions Page Styles */
+.FilterSection {
+  margin-bottom: 24px;
+}
+
+.FilterButtons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.FilterButton {
+  flex: 1;
+  padding: 10px 12px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.FilterButton.active {
+  border-color: #667eea;
+  background: #f8fafc;
+}
+
+.FilterButtonText {
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.FilterButton.active .FilterButtonText {
+  color: #667eea;
+}
+
+.CustomDateInputs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.TransactionSummary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.TransactionsSection {
+  margin-bottom: 24px;
+}
+
+.TransactionGroups {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  overflow: hidden;
+}
+
+.TransactionGroup {
+  border-bottom: 1px solid #f8fafc;
+}
+
+.TransactionGroup:last-child {
+  border-bottom: none;
+}
+
+.TransactionGroupHeader {
+  background: #f8fafc;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.TransactionGroupDate {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.TransactionGroupCount {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.EmptyState {
+  background: white;
+  padding: 40px 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  text-align: center;
+}
+
+.EmptyStateText {
+  font-size: 16px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.EmptyStateSubtext {
+  font-size: 14px;
+  color: #94a3b8;
+  display: block;
+}
+
+/* Form Components */
+.FormSection {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid #f1f5f9;
+  margin-bottom: 24px;
+}
+
+.FormActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.Button {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ButtonPrimary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.ButtonPrimary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.ButtonSecondary {
+  background: white;
+  border: 2px solid #e2e8f0;
+}
+
+.ButtonSecondary:hover {
+  border-color: #667eea;
+  background-color: #f8fafc;
+}
+
+.ButtonText {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ButtonPrimary .ButtonText {
+  color: white;
+}
+
+.ButtonSecondary .ButtonText {
+  color: #64748b;
+}
+
+.ButtonSecondary:hover .ButtonText {
+  color: #667eea;
+}
+
+/* Add Card Button */
+.AddCardSection {
+  margin-bottom: 24px;
+}
+
+.AddCardButton {
+  background: white;
+  border: 2px dashed #cbd5e1;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.AddCardButton:hover {
+  border-color: #667eea;
+  background-color: #f8fafc;
+}
+
+.AddCardButtonIcon {
+  font-size: 20px;
+  color: #667eea;
+  font-weight: 300;
+}
+
+.AddCardButtonText {
+  font-size: 14px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.AddCardButton:hover .AddCardButtonText {
+  color: #667eea;
+}
+
+/* Select Options */
+.SelectOption {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-bottom: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.SelectOption:last-child {
+  border-bottom: 1px solid #e2e8f0;
+  border-radius: 0 0 8px 8px;
+}
+
+.SelectOption:first-child {
+  border-radius: 8px 8px 0 0;
+}
+
+.SelectOption.selected {
+  background-color: #f8fafc;
+  border-color: #667eea;
+}
+
+.SelectOption:hover {
+  background-color: #f8fafc;
+}
+
+.SelectOptionText {
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.SelectOption.selected .SelectOptionText {
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .StatsContainer {
+    grid-template-columns: 1fr;
+  }
+
+  .CategoriesList {
+    grid-template-columns: 1fr;
+  }
+
+  .QuickAddGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .ScrollContainer {
+    padding: 12px;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+
+  .BillsSummary {
+    grid-template-columns: 1fr;
+  }
+
+  .ActionGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .CardDetails {
+    grid-template-columns: 1fr;
+  }
+
+  .SummaryCards {
+    grid-template-columns: 1fr;
+  }
+
+  .TransactionSummary {
+    grid-template-columns: 1fr;
+  }
+
+  .CustomDateInputs {
+    grid-template-columns: 1fr;
+  }
+
+  .FilterButtons {
+    flex-wrap: wrap;
+  }
+
+  .FilterButton {
+    min-width: 60px;
+  }
+
+  .WelcomeHeader {
+    padding: 20px 16px;
+  }
+
+  .UserName {
+    font-size: 24px;
+  }
+
+  .ProfileIcon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .ProfileEmoji {
+    font-size: 20px;
+  }
+
+  .AddButton {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    max-width: 48px;
+    max-height: 48px;
+    border: 2px solid white;
+  }
+
+  .AddButtonIcon {
+    font-size: 22px;
+  }
+}
